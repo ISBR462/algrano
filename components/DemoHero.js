@@ -1,34 +1,42 @@
-"use client";
-
-const RUIDO = [
-  ["Mamá de Dani", "Buenos días papitos 🙏"],
-  ["Cadena", "COMPARTAN ESTE MENSAJE A 10 GRUPOS"],
-  ["Papá de Ana", "<Multimedia omitido>"],
-  ["Mamá de Sofi", "Jajaja mi gorda en el recreo 🤣"],
+const ACCIONES = [
+  ["PAGO", "Bus escolar", "$5 · jueves"],
+  ["DECISIÓN", "Votación del uniforme", "2 respuestas faltan"],
+  ["MENCIÓN", "Te preguntaron por Sofi", "Respuesta preparada"],
 ];
 
 export default function DemoHero() {
   return (
-    <div className="demo" aria-label="Ejemplo: de un chat ruidoso a un evento claro">
-      <p className="demo-label">Grupo · Padres 3ro B</p>
-      <div className="demo-chat">
-        {RUIDO.map(([quien, texto], i) => (
-          <div key={i} className="burbuja-demo ruido">
-            <b>{quien}</b>
-            <span>{texto}</span>
+    <section className="demo" aria-label="Ejemplo de tablero AlGrano">
+      <header className="demo-topbar">
+        <div>
+          <p className="demo-kicker">Tablero de ejemplo</p>
+          <p className="demo-grupo">Padres · 3ro B</p>
+        </div>
+        <span className="demo-mensajes">21 mensajes</span>
+      </header>
+
+      <div className="demo-main">
+        <aside className="demo-indice" aria-hidden="true">
+          <span>01</span><i /><span>02</span><i /><span>03</span>
+        </aside>
+        <div className="demo-contenido">
+          <p className="demo-transforma"><span>CHAT SIN FILTRO</span><b>→</b><strong>4 PRÓXIMOS PASOS</strong></p>
+          <article className="demo-focus">
+            <div className="demo-focus-top"><span>EVENTO · ESTA SEMANA</span><span>01 / 04</span></div>
+            <h2>Salida a Pacoche</h2>
+            <p className="demo-dato">Sábado · 07:00 · aporte $5</p>
+            <p className="demo-cita"><b>DEL CHAT</b> “El paseo se cambia al sábado.”</p>
+            <span className="demo-accion">Añadir al calendario</span>
+          </article>
+          <div className="demo-acciones">
+            {ACCIONES.map(([tipo, titulo, dato]) => (
+              <article className="demo-item" key={tipo}>
+                <span>{tipo}</span><b>{titulo}</b><small>{dato}</small>
+              </article>
+            ))}
           </div>
-        ))}
-        <div className="burbuja-demo clave">
-          <b>Sra. Lucía</b>
-          <span>el paseo se cambia al sábado, salimos a las 7:00. Aporte de $5.</span>
         </div>
       </div>
-      <div className="demo-card">
-        <p className="demo-tag">Evento · Esta semana</p>
-        <p className="demo-titulo">Paseo a Pacoche</p>
-        <p className="demo-meta">sáb · 07:00 · $5.00</p>
-        <span className="demo-chip">Añadir al calendario</span>
-      </div>
-    </div>
+    </section>
   );
 }

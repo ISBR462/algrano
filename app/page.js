@@ -120,9 +120,10 @@ export default function Home() {
         <section className="hero">
           <div className="contenedor hero-grid">
             <div className="hero-texto">
-              <p className="label">Supabase Builder Day · Manta</p>
-              <h1><span className="t-serif">Al</span><span className="t-sans">grano</span></h1>
-              <p className="sub">Tu grupo tuvo cientos de mensajes. Solo unos pocos importaban.</p>
+              <p className="marca-hero"><span className="t-serif">Al</span><span className="t-sans">grano</span></p>
+              <p className="label">Para grupos que se organizan por WhatsApp</p>
+              <h1 className="hero-titulo">El chat ya pasó.<br />Lo importante <em>queda.</em></h1>
+              <p className="sub">No es otro resumen. AlGrano convierte conversaciones en pagos, decisiones, fechas y respuestas que sí puedes resolver.</p>
               <button ref={heroCta} className="btn" onClick={ejemploDesdeHero} disabled={loading}>Probar con un chat de ejemplo</button>
               <a className="link" href="#herramienta">o pega tu propio chat ↓</a>
             </div>
@@ -132,26 +133,29 @@ export default function Home() {
 
         <section className="franja" aria-label="En cifras">
           <div className="contenedor franja-grid">
-            <div><b>5</b><span>tipos de pendiente</span></div>
+            <div><b>5</b><span>formas de actuar</span></div>
             <div><b>0</b><span>chats guardados</span></div>
-            <div><b>1 toque</b><span>a tu calendario</span></div>
-            <div><b>~5 s</b><span>para leer un chat</span></div>
+            <div><b>1 toque</b><span>para resolver</span></div>
+            <div><b>~5 s</b><span>para entenderlo</span></div>
           </div>
         </section>
 
         <section id="herramienta" className="herramienta">
           <div className="contenedor herramienta-grid">
             <div className="herr-intro">
-              <h2 className="h-seccion">Pega tu chat</h2>
+              <p className="label">No es un resumen</p>
+              <h2 className="h-seccion">Es una lista para avanzar.</h2>
               <ol className="pasos">
-                <li><b>1</b><span>Exporta el chat: grupo → ⋮ → Más → Exportar chat → Sin archivos</span></li>
-                <li><b>2</b><span>Pégalo aquí o sube el .txt</span></li>
-                <li><b>3</b><span>Recibe solo lo accionable, con la cita del mensaje</span></li>
+                <li><b>01</b><span>Detecta compromisos aunque aparezcan entre cientos de mensajes.</span></li>
+                <li><b>02</b><span>Conserva la cita original para que sepas de dónde salió cada pendiente.</span></li>
+                <li><b>03</b><span>Te deja responder, pagar o agendar sin volver a buscar en el chat.</span></li>
               </ol>
             </div>
 
             <div className="herr-main">
               <div className="panel">
+                <p className="panel-titulo">Prueba con tu grupo</p>
+                <p className="panel-bajada">Pega una exportación de WhatsApp y recibe un tablero accionable.</p>
                 <label>¿Cómo te llaman en el grupo?
                   <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej: Isra, Mamá de Sofi" />
                 </label>
