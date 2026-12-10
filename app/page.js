@@ -97,8 +97,22 @@ export default function Home() {
 
   const hayTexto = !!chat.trim();
 
+  const pie = (cls) => (
+    <footer className={cls}>
+      <p className="f-marca"><span className="t-serif">Al</span><span className="t-sans">grano</span></p>
+      <p className="f-promesa">Tu grupo de WhatsApp, solo lo que importa.</p>
+      <ul className="f-lista">
+        <li>Tu chat no se guarda</li>
+        <li>Sin cuentas ni registros</li>
+        <li><a href="https://github.com/ISBR462/algrano" target="_blank" rel="noopener">Código abierto en GitHub</a></li>
+      </ul>
+      <p className="f-legal">© 2026 AlGrano · Hecho en Manta, Ecuador · Supabase + Gemini</p>
+    </footer>
+  );
+
   return (
     <main className="wrap">
+      <aside className="col-izq">
       <header className="hero">
         <p className="label">Supabase Builder Day · Manta</p>
         <h1><span className="t-serif">Al</span><span className="t-sans">grano</span></h1>
@@ -110,7 +124,10 @@ export default function Home() {
         <div><b>0</b><span>mensajes guardados</span></div>
         <div><b>1 toque</b><span>a tu calendario</span></div>
       </div>
+      {pie("footer-desk")}
+      </aside>
 
+      <div className="col-der">
       <div className="panel">
         {!hayTexto && (
           <button className="btn" onClick={ejemplo} disabled={loading}>Probar con un chat de ejemplo</button>
@@ -170,8 +187,8 @@ export default function Home() {
           )}
         </div>
       )}
-
-      <footer>Hecho en Manta, Ecuador · Supabase + Gemini</footer>
+      </div>
+      {pie("footer-movil")}
     </main>
   );
 }
