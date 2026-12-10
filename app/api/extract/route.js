@@ -58,7 +58,7 @@ export async function POST(req) {
   if (!process.env.GEMINI_API_KEY) return err("Falta configurar GEMINI_API_KEY.");
 
   const hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Guayaquil" });
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 25000);
 

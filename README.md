@@ -24,6 +24,6 @@ npm install
 npm run dev
 ```
 
-Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` (por defecto `gemini-2.5-flash`).
+Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` (por defecto `gemini-3.5-flash-lite`).
 
 Stack: Next.js 15 (App Router), Supabase, Gemini y Vercel.
