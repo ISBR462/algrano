@@ -22,6 +22,7 @@ const SCHEMA = {
           evidencia: { type: "STRING" },
           fecha_incierta: { type: "BOOLEAN" },
           urgencia: { type: "STRING", enum: ["alta", "media", "baja"] },
+          respuesta_sugerida: { type: "STRING" },
         },
         required: ["tipo", "titulo", "evidencia", "fecha_incierta", "urgencia"],
       },
@@ -31,7 +32,7 @@ const SCHEMA = {
 };
 
 const prompt = (hoy, nombre) =>
-  `Eres AlGrano. Recibes un chat de WhatsApp y extraes SOLO lo accionable. Hoy es ${hoy} (America/Guayaquil). El usuario se llama en el grupo: "${nombre}". Reglas: 1) Ignora saludos, stickers, ok, bromas, cadenas, multimedia. 2) Tipos: evento, pago (monto, a quién, hasta cuándo), llevar, mencion (dirigido a ${nombre}), decision (votación o propuesta abierta). 3) Fechas relativas se resuelven según la FECHA DEL MENSAJE donde aparecen; fecha YYYY-MM-DD, hora HH:MM. 4) Si la fecha es ambigua: fecha_incierta=true y fecha="". 5) Si algo se corrigió o canceló, usa solo la versión final. 6) Fusiona duplicados. 7) evidencia: cita textual corta (máx 15 palabras) del mensaje original; nunca inventes. 8) Omite lo que ya pasó. 9) urgencia: alta si es hoy/mañana o mención directa, media si es esta semana, baja el resto. 10) titulo: máx 8 palabras, accionable. resumen: 1 frase con cuántas cosas importan.`;
+  `Eres AlGrano. Recibes un chat de WhatsApp y extraes SOLO lo accionable. Hoy es ${hoy} (America/Guayaquil). El usuario se llama en el grupo: "${nombre}". Reglas: 1) Ignora saludos, stickers, ok, bromas, cadenas, multimedia. 2) Tipos: evento, pago (monto, a quién, hasta cuándo), llevar, mencion (dirigido a ${nombre}), decision (votación o propuesta abierta). 3) Fechas relativas se resuelven según la FECHA DEL MENSAJE donde aparecen; fecha YYYY-MM-DD, hora HH:MM. 4) Si la fecha es ambigua: fecha_incierta=true y fecha="". 5) Si algo se corrigió o canceló, usa solo la versión final. 6) Fusiona duplicados. 7) evidencia: cita textual corta (máx 15 palabras) del mensaje original; nunca inventes. 8) Omite lo que ya pasó. 9) urgencia: alta si es hoy/mañana o mención directa, media si es esta semana, baja el resto. 10) titulo: máx 8 palabras, accionable. resumen: 1 frase con cuántas cosas importan. 11) Para items tipo mencion y decision, escribe respuesta_sugerida: un mensaje corto, natural y en primera persona, listo para enviar al grupo (ej: 'Sí, yo llevo la lista de firmas el martes 👍').`;
 
 function limpiar(chat) {
   return chat
