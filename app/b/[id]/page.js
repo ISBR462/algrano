@@ -10,9 +10,9 @@ export default async function SharedBoard({ params }) {
 
   return (
     <main className="wrap">
-      <header>
-        <h1>Al<span>Grano</span></h1>
-        <p className="sub">{data?.nombre ? `Tablero compartido · ${data.nombre}` : "Tablero compartido"}</p>
+      <header className="hero">
+        <p className="label">{data?.nombre ? `Tablero compartido · ${data.nombre}` : "Tablero compartido"}</p>
+        <h1><span className="t-serif">Al</span><span className="t-sans">grano</span></h1>
       </header>
       {data ? <Board resumen={data.resumen} items={data.items} /> : <p className="error">No encontré este tablero.</p>}
       <Link className="btn share" href="/">Crear el mío →</Link>

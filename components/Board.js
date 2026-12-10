@@ -2,11 +2,11 @@
 import { useState } from "react";
 
 const GRUPOS = [
-  ["mencion", "🙋", "Te mencionaron a ti", "#a78bfa"],
-  ["pago", "💵", "Pagos", "#3ecf8e"],
-  ["evento", "📅", "Eventos", "#60a5fa"],
-  ["llevar", "🎒", "Llevar o comprar", "#fb923c"],
-  ["decision", "🗳️", "Decisiones pendientes", "#f472b6"],
+  ["mencion", "Te mencionaron", "Menciones"],
+  ["pago", "Pagos", "Pagos"],
+  ["evento", "Eventos", "Eventos"],
+  ["llevar", "Llevar o comprar", "Llevar"],
+  ["decision", "Decisiones pendientes", "Decisiones"],
 ];
 const ORDEN = { alta: 0, media: 1, baja: 2 };
 
@@ -43,36 +43,37 @@ function calendarUrl(it) {
   return `https://calendar.google.com/calendar/render?${p}`;
 }
 
-function Card({ it, color, delay }) {
+function Card({ it, delay }) {
   const [hecho, setHecho] = useState(false);
+  const fecha = fechaTexto(it.fecha, it.hora);
+  const meta = [fecha, it.lugar, it.responsable].filter(Boolean);
   return (
-    <article className={`card ${hecho ? "hecho" : ""}`} style={{ "--c": color, animationDelay: `${delay}ms` }}>
+    <article className={`card ${it.urgencia === "alta" ? "urgente" : ""} ${hecho ? "hecho" : ""}`} style={{ animationDelay: `${delay}ms` }}>
       <div className="card-top">
         <div className="card-head">
-          {it.urgencia === "alta" && <span className="badge urgente">🔥 Urgente</span>}
-          {it.urgencia === "media" && <span className="badge semana">Esta semana</span>}
+          {it.urgencia === "alta" && <span className="badge b-urg">Urgente</span>}
+          {it.urgencia === "media" && <span className="badge b-sem">Esta semana</span>}
           <h3>{it.titulo}</h3>
         </div>
         {it.monto != null && <span className="monto">${Number(it.monto).toFixed(2)}</span>}
       </div>
-      <div className="meta">
-        {(it.fecha || it.fecha_incierta) && (
-          <span className="chip">🗓 {fechaTexto(it.fecha, it.hora) || "Fecha"}{it.fecha_incierta && " ⚠️ por confirmar"}</span>
-        )}
-        {it.lugar && <span className="chip">📍 {it.lugar}</span>}
-        {it.responsable && <span className="chip">👤 {it.responsable}</span>}
-      </div>
+      {(meta.length > 0 || it.fecha_incierta) && (
+        <p className="meta">
+          {meta.join(" · ")}
+          {it.fecha_incierta && <span className="incierta">{meta.length ? " · " : ""}Fecha por confirmar</span>}
+        </p>
+      )}
       {it.detalle && <p className="detalle">{it.detalle}</p>}
       {it.evidencia && (
         <div className="burbuja">
-          <span>Del chat:</span>
+          <span>Del chat</span>
           <p>{it.evidencia}</p>
         </div>
       )}
       <div className="acciones">
-        <a className="chip-btn" href={calendarUrl(it)} target="_blank" rel="noopener noreferrer">+ Calendario</a>
-        <button className="chip-btn done-btn" onClick={() => setHecho(!hecho)}>
-          {hecho ? <><span className="check">✓</span> Hecho</> : "✓ Hecho"}
+        <a className="chip-btn" href={calendarUrl(it)} target="_blank" rel="noopener noreferrer">Añadir al calendario</a>
+        <button className={`chip-btn ${hecho ? "on" : ""}`} onClick={() => setHecho(!hecho)} aria-pressed={hecho}>
+          {hecho ? <span className="pop">✓ Hecho</span> : "Hecho"}
         </button>
       </div>
     </article>
@@ -81,10 +82,10 @@ function Card({ it, color, delay }) {
 
 export default function Board({ resumen, items = [] }) {
   if (!items.length) {
-    return <p className="vacio">Nada accionable. Puedes ignorar este grupo tranquilo 😌</p>;
+    return <p className="vacio">Nada accionable. Puedes ignorar este grupo tranquilo.</p>;
   }
-  const grupos = GRUPOS.map(([tipo, emoji, label, color]) => ({
-    tipo, emoji, label, color,
+  const grupos = GRUPOS.map(([tipo, label, corto]) => ({
+    tipo, label, corto,
     lista: items.filter((i) => i.tipo === tipo).sort((a, b) => (ORDEN[a.urgencia] ?? 3) - (ORDEN[b.urgencia] ?? 3)),
   })).filter((g) => g.lista.length);
   let n = 0;
@@ -92,22 +93,14 @@ export default function Board({ resumen, items = [] }) {
   return (
     <div className="board">
       <div className="resumen">
-        <div className="resumen-num"><strong>{items.length}</strong> {items.length === 1 ? "cosa importa" : "cosas importan"}</div>
+        <div className="resumen-num"><strong>{items.length}</strong> <span>{items.length === 1 ? "cosa importa" : "cosas importan"}</span></div>
         {resumen && <p className="resumen-txt">{resumen}</p>}
-        <div className="resumen-chips">
-          {grupos.map((g) => (
-            <span key={g.tipo} className="chip" style={{ "--c": g.color }}>{g.emoji} {g.lista.length}</span>
-          ))}
-        </div>
+        <p className="resumen-conteo">{grupos.map((g) => `${g.corto} ${g.lista.length}`).join(" · ")}</p>
       </div>
       {grupos.map((g) => (
-        <section key={g.tipo} style={{ "--c": g.color }}>
-          <h2>
-            <span className="ico">{g.emoji}</span>
-            {g.label}
-            <span className="count">{g.lista.length}</span>
-          </h2>
-          {g.lista.map((it, i) => <Card key={i} it={it} color={g.color} delay={n++ * 70} />)}
+        <section key={g.tipo}>
+          <h2><span>{g.label}</span><span className="count">{g.lista.length}</span></h2>
+          {g.lista.map((it, i) => <Card key={i} it={it} delay={n++ * 50} />)}
         </section>
       ))}
     </div>
