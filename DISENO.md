@@ -1,35 +1,42 @@
 # Diseño de AlGrano
 
-Tema oscuro y acento #3ecf8e fijos (requisito del hackathon).
+Tema claro, regla 60/30/10, acento único bronce.
 
-## Paleta (tokens de :root)
-Regla 60/30/10.
-- 60 · fondos neutros oscuros: `--bg #0c0d0c`, `--card #141614`, `--elev #1a1d1a`, `--input #0f110f`
-- 30 · texto y superficies: `--text #ecefe9`, `--muted #9ba39c`, `--line` / `--line2` (blanco 8% / 16%), `--bubble #1f2c34`
-- 10 · acento `--accent #3ecf8e`: solo acción principal, remate del título ("grano"), monto y "hecho"
-- Estados (nunca decorativos): rojo arcilla `--urg #d9776a` (urgente/error), ámbar `--sem #d6b26a` (incierto)
+## Paleta (tokens de :root en app/globals.css)
+- 60 · fondos claros: `--bg #f7f4ee` (pergamino), `--surface #fcfaf5` (marfil, tarjetas), `--line` rgba(36,34,31,.12)
+- 30 · grafito `--ink #24221f`: texto de titulares y SOLO franjas (demo del hero, franja de cifras, pie). Nunca fondo general
+- 10 · acento `--accent #806646` (bronce): acción principal, remate "grano", enlaces, seleccionado, monto. Sobre grafito: `--accent-light #c9a97e`
+- Estados (nunca marca): urgente `--urg #a4503f`, esta semana `--sem #8a6a2c`, hecho `--ok #4f7a5a`
+- Ajustes por contraste: texto de error `--urg-ink #96452f` y texto "hecho"/"tu respuesta" `--ok-ink #43694d`
+- Muted `--muted #6b655c`
 
 ## Tipografía
-- Titulares: Playfair cursiva en mayúsculas, con remate en IBM Plex Sans minúscula color acento
-- Etiquetas: mayúsculas, tracking .12em, 12px, color muted
-- Cifras: Playfair con `tabular-nums` y `lining-nums`
-- `h1 { text-wrap: balance }`, `.sub { text-wrap: pretty }`
-
-## Reglas
-- Un solo botón primario por pantalla; el resto es `.btn-sec`
-- Hover del primario: `brightness(1.08)`, sin cambiar de color
-- Nada centrado por costumbre: todo a la izquierda, salvo el texto de botones de ancho completo
+- Titulares: Playfair 800 cursiva MAYÚSCULAS, remate "grano" en IBM Plex Sans minúscula y acento
+- Títulos dentro de la app: Playfair 700 recta. Cifras: Playfair 700, lining-nums tabular-nums
+- Etiquetas: sans mayúsculas 11-12px, tracking .12em, muted
 
 ## Composición
-- Escritorio (>= 960px): rejilla 5/12 · 7/12. Izquierda sticky con titular, cifras y pie. Derecha con formulario y resultado
-- Móvil: una columna vertical de 600px máximo; el pie va al final
+- Contenedor 1180px, padding lateral 20px móvil / 40px escritorio, corte en 960px, grid de 12 columnas
+- Hero 5/7 (texto + demo animada), franja grafito de 4 cifras, herramienta 4/8 (pasos + formulario), pie grafito con marca en trazo recortada
+- Móvil: vertical, texto primero. Barra fija con el primario solo si el CTA del hero no se ve
+- Un solo botón primario visible por pantalla; el resto `.btn-sec` o enlace
 
-## Contraste (WCAG)
+## Movimiento
+- Demo del hero: una sola vez; tarjetas con aparición escalonada. Sin animaciones infinitas salvo el shimmer de carga
+- `prefers-reduced-motion`: estado final sin animar. Sin backdrop-filter ni mix-blend-mode
+
+## Contraste (WCAG, calculado con script node)
 | Par | Ratio |
 |---|---|
-| `--text` sobre `--bg` | 16.77 |
-| `--muted` sobre `--bg` | 7.52 |
-| Texto del botón (#04130b) sobre #3ecf8e | 9.54 |
-| Acento sobre `--bg` | 9.75 |
-
-Todos superan 4.5 (AA texto normal); no hizo falta ajustar nada.
+| `--ink` / `--bg` | 14.45 |
+| `--muted` / `--bg` | 5.25 |
+| `--muted` / `--surface` | 5.53 |
+| blanco / `--accent` | 5.38 |
+| `--accent` / `--bg` | 4.90 |
+| `--accent-light` / `--ink` | 7.15 |
+| `--bg` / `--ink` | 14.45 |
+| `--urg` / `--surface` | 5.30 |
+| `--ok` / `--surface` | 4.72 |
+| `--sem` / `--surface` | 4.82 |
+| `--ok` / #e7efe3 → falla (4.19), usa `--ok-ink` | 5.30 |
+| `--urg` / tinte 10% → falla (4.42), usa `--urg-ink` | 5.27 |

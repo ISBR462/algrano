@@ -153,7 +153,7 @@ export default function Board({ resumen, items = [] }) {
       </div>
       {montos.length > 0 && (
         <div className="total">
-          <span className="total-label">💵 Total por pagar</span>
+          <span className="total-label">Total por pagar</span>
           <span className="total-num">${total.toFixed(2)}</span>
         </div>
       )}

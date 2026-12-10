@@ -32,7 +32,7 @@ export const metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport = { themeColor: "#0c0d0c", width: "device-width", initialScale: 1 };
+export const viewport = { themeColor: "#f7f4ee", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (

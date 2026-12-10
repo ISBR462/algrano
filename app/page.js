@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Board from "@/components/Board";
+import DemoHero from "@/components/DemoHero";
+import Footer from "@/components/Footer";
 import { sampleChat } from "@/lib/sample";
 import { sampleResult } from "@/lib/sampleResult";
 
@@ -13,6 +15,8 @@ export default function Home() {
   const [res, setRes] = useState(null);
   const [copiado, setCopiado] = useState(false);
   const [recientes, setRecientes] = useState([]);
+  const [heroCtaVisible, setHeroCtaVisible] = useState(true);
+  const heroCta = useRef(null);
 
   const lineas = chat ? chat.split("\n").filter((l) => l.trim()).length : 0;
   const pasos = [
@@ -34,6 +38,14 @@ export default function Home() {
       const l = JSON.parse(localStorage.getItem("algrano:recientes") || "[]");
       if (Array.isArray(l)) setRecientes(l);
     } catch {}
+  }, []);
+
+  useEffect(() => {
+    const el = heroCta.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setHeroCtaVisible(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   function guardarReciente(j) {
@@ -79,6 +91,11 @@ export default function Home() {
     run(c, "Isra", true);
   }
 
+  function ejemploDesdeHero() {
+    ejemplo();
+    document.getElementById("herramienta")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   async function archivo(e) {
     const file = e.target.files?.[0];
     if (file) setChat(await file.text());
@@ -97,98 +114,111 @@ export default function Home() {
 
   const hayTexto = !!chat.trim();
 
-  const pie = (cls) => (
-    <footer className={cls}>
-      <p className="f-marca"><span className="t-serif">Al</span><span className="t-sans">grano</span></p>
-      <p className="f-promesa">Tu grupo de WhatsApp, solo lo que importa.</p>
-      <ul className="f-lista">
-        <li>Tu chat no se guarda</li>
-        <li>Sin cuentas ni registros</li>
-        <li><a href="https://github.com/ISBR462/algrano" target="_blank" rel="noopener">Código abierto en GitHub</a></li>
-      </ul>
-      <p className="f-legal">© 2026 AlGrano · Hecho en Manta, Ecuador · Supabase + Gemini</p>
-    </footer>
-  );
-
   return (
-    <main className="wrap">
-      <aside className="col-izq">
-      <header className="hero">
-        <p className="label">Supabase Builder Day · Manta</p>
-        <h1><span className="t-serif">Al</span><span className="t-sans">grano</span></h1>
-        <p className="sub">Tu grupo tuvo cientos de mensajes. Solo unos pocos importaban.</p>
-      </header>
-
-      <div className="stats">
-        <div><b>5</b><span>tipos de pendiente</span></div>
-        <div><b>0</b><span>mensajes guardados</span></div>
-        <div><b>1 toque</b><span>a tu calendario</span></div>
-      </div>
-      {pie("footer-desk")}
-      </aside>
-
-      <div className="col-der">
-      <div className="panel">
-        {!hayTexto && (
-          <button className="btn" onClick={ejemplo} disabled={loading}>Probar con un chat de ejemplo</button>
-        )}
-        <label>¿Cómo te llaman en el grupo?
-          <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej: Isra, Mamá de Sofi" />
-        </label>
-        <label>Pega el chat
-          <textarea value={chat} onChange={(e) => setChat(e.target.value)} rows={6}
-            placeholder="WhatsApp → grupo → ⋮ → Más → Exportar chat → Sin archivos" />
-        </label>
-        <div className="row">
-          <label className="file">Subir .txt
-            <input type="file" accept=".txt,text/plain" onChange={archivo} hidden />
-          </label>
-          <span className="lineas">{lineas} líneas</span>
-        </div>
-        <button className={hayTexto ? "btn" : "btn btn-sec"} onClick={() => run()} disabled={loading || !hayTexto}>
-          {loading ? "Leyendo el grupo…" : "Ir al grano →"}
-        </button>
-        {hayTexto && (
-          <button className="link" onClick={ejemplo} disabled={loading}>Probar con un chat de ejemplo</button>
-        )}
-        <p className="privacidad">Tu chat no se guarda. Solo guardamos las tareas extraídas.</p>
-      </div>
-
-      {recientes.length > 0 && (
-        <section className="recientes">
-          <p className="label">Tus tableros recientes</p>
-          {recientes.map((r) => (
-            <a key={r.id} href={`/b/${r.id}`} className="reciente">
-              <span>{(r.resumen || "").length > 60 ? r.resumen.slice(0, 60).trim() + "…" : r.resumen}</span>
-              <small>{r.n} pendientes</small>
-            </a>
-          ))}
+    <>
+      <main>
+        <section className="hero">
+          <div className="contenedor hero-grid">
+            <div className="hero-texto">
+              <p className="label">Supabase Builder Day · Manta</p>
+              <h1><span className="t-serif">Al</span><span className="t-sans">grano</span></h1>
+              <p className="sub">Tu grupo tuvo cientos de mensajes. Solo unos pocos importaban.</p>
+              <button ref={heroCta} className="btn" onClick={ejemploDesdeHero} disabled={loading}>Probar con un chat de ejemplo</button>
+              <a className="link" href="#herramienta">o pega tu propio chat ↓</a>
+            </div>
+            <div className="hero-demo"><DemoHero /></div>
+          </div>
         </section>
-      )}
 
-      {error && <p className="error">{error}</p>}
+        <section className="franja" aria-label="En cifras">
+          <div className="contenedor franja-grid">
+            <div><b>5</b><span>tipos de pendiente</span></div>
+            <div><b>0</b><span>chats guardados</span></div>
+            <div><b>1 toque</b><span>a tu calendario</span></div>
+            <div><b>~5 s</b><span>para leer un chat</span></div>
+          </div>
+        </section>
 
-      {loading && (
-        <div className="loading">
-          <p className="paso-txt" key={paso}>{pasos[paso]}</p>
-          <div className="bar"><i style={{ width: `${((paso + 1) / 4) * 100}%` }} /></div>
-          {[0, 1, 2].map((i) => <div key={i} className="skeleton" />)}
+        <section id="herramienta" className="herramienta">
+          <div className="contenedor herramienta-grid">
+            <div className="herr-intro">
+              <h2 className="h-seccion">Pega tu chat</h2>
+              <ol className="pasos">
+                <li><b>1</b><span>Exporta el chat: grupo → ⋮ → Más → Exportar chat → Sin archivos</span></li>
+                <li><b>2</b><span>Pégalo aquí o sube el .txt</span></li>
+                <li><b>3</b><span>Recibe solo lo accionable, con la cita del mensaje</span></li>
+              </ol>
+            </div>
+
+            <div className="herr-main">
+              <div className="panel">
+                <label>¿Cómo te llaman en el grupo?
+                  <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej: Isra, Mamá de Sofi" />
+                </label>
+                <label>Pega el chat
+                  <textarea value={chat} onChange={(e) => setChat(e.target.value)} rows={6}
+                    placeholder="WhatsApp → grupo → ⋮ → Más → Exportar chat → Sin archivos" />
+                </label>
+                <div className="row">
+                  <label className="file">Subir .txt
+                    <input type="file" accept=".txt,text/plain" onChange={archivo} hidden />
+                  </label>
+                  <span className="lineas">{lineas} líneas</span>
+                </div>
+                <button className={hayTexto ? "btn" : "btn btn-sec"} onClick={() => run()} disabled={loading || !hayTexto}>
+                  {loading ? "Leyendo el grupo…" : "Ir al grano →"}
+                </button>
+                {hayTexto && (
+                  <button className="link" onClick={ejemplo} disabled={loading}>Probar con un chat de ejemplo</button>
+                )}
+                <p className="privacidad">Tu chat no se guarda. Solo guardamos las tareas extraídas.</p>
+              </div>
+
+              {recientes.length > 0 && (
+                <section className="recientes">
+                  <p className="label">Tus tableros recientes</p>
+                  {recientes.map((r) => (
+                    <a key={r.id} href={`/b/${r.id}`} className="reciente">
+                      <span>{(r.resumen || "").length > 60 ? r.resumen.slice(0, 60).trim() + "…" : r.resumen}</span>
+                      <small>{r.n} pendientes</small>
+                    </a>
+                  ))}
+                </section>
+              )}
+
+              {error && <p className="error">{error}</p>}
+
+              {loading && (
+                <div className="loading">
+                  <p className="paso-txt" key={paso}>{pasos[paso]}</p>
+                  <div className="bar"><i style={{ width: `${((paso + 1) / 4) * 100}%` }} /></div>
+                  {[0, 1, 2].map((i) => <div key={i} className="skeleton" />)}
+                </div>
+              )}
+
+              {res && (
+                <div id="resultado">
+                  {res.ejemplo && <p className="aviso-ejemplo">Resultado de ejemplo precargado.</p>}
+                  <Board resumen={res.resumen} items={res.items} />
+                  {res.id && (
+                    <button className="btn btn-sec share" onClick={compartir}>
+                      {copiado ? "✓ Link copiado" : "Compartir este tablero"}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {!hayTexto && !res && !loading && !heroCtaVisible && (
+        <div className="barra-movil">
+          <button className="btn" onClick={ejemplo}>Probar con un chat de ejemplo</button>
         </div>
       )}
 
-      {res && (
-        <div id="resultado">
-          {res.ejemplo && <p className="aviso-ejemplo">Resultado de ejemplo precargado.</p>}
-          <Board resumen={res.resumen} items={res.items} />
-          {res.id && (
-            <button className="btn btn-sec share" onClick={compartir}>
-              {copiado ? "✓ Link copiado" : "Compartir este tablero"}
-            </button>
-          )}
-        </div>
-      )}
-      </div>
-      {pie("footer-movil")}
-    </main>
+      <Footer />
+    </>
   );
 }
