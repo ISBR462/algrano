@@ -111,3 +111,10 @@ footer { margin-top: 40px; font-size: 12px; color: var(--muted); }
 .total { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line2); border-radius: 14px; padding: 16px; margin: 16px 0; }
 .total-label { font-size: 14px; color: var(--muted); }
 .total-num { font-family: var(--display); font-weight: 700; font-size: 26px; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+
+/* Recientes y respaldo */
+.recientes { margin: 24px 0 0; text-align: left; }
+.recientes .label { margin: 0 0 6px; }
+.reciente { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; text-align: left; }
+.reciente small { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.aviso-ejemplo { font-size: 12px; color: var(--muted); margin: 0 0 8px; }

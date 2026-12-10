@@ -20,8 +20,16 @@ const sans = localFont({
 });
 
 export const metadata = {
-  title: "AlGrano",
-  description: "Tu grupo de WhatsApp, solo lo que importa.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000")
+  ),
+  title: "AlGrano — tu grupo de WhatsApp, al grano",
+  description: "Pega el chat del grupo y obtén solo lo que importa: pagos, fechas, cosas que llevar y menciones.",
+  openGraph: { type: "website", locale: "es_EC", siteName: "AlGrano" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport = { themeColor: "#0c0d0c", width: "device-width", initialScale: 1 };

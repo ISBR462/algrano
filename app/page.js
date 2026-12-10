@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Board from "@/components/Board";
 import { sampleChat } from "@/lib/sample";
+import { sampleResult } from "@/lib/sampleResult";
 
 export default function Home() {
   const [nombre, setNombre] = useState("");
@@ -11,6 +12,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [res, setRes] = useState(null);
   const [copiado, setCopiado] = useState(false);
+  const [recientes, setRecientes] = useState([]);
 
   const lineas = chat ? chat.split("\n").filter((l) => l.trim()).length : 0;
   const pasos = [
@@ -27,7 +29,26 @@ export default function Home() {
     return () => clearInterval(t);
   }, [loading]);
 
-  async function run(c = chat, n = nombre) {
+  useEffect(() => {
+    try {
+      const l = JSON.parse(localStorage.getItem("algrano:recientes") || "[]");
+      if (Array.isArray(l)) setRecientes(l);
+    } catch {}
+  }, []);
+
+  function guardarReciente(j) {
+    try {
+      const prev = JSON.parse(localStorage.getItem("algrano:recientes") || "[]");
+      const l = [
+        { id: j.id, resumen: j.resumen, n: (j.items || []).length, fecha: new Date().toISOString() },
+        ...(Array.isArray(prev) ? prev : []).filter((x) => x.id !== j.id),
+      ].slice(0, 5);
+      localStorage.setItem("algrano:recientes", JSON.stringify(l));
+      setRecientes(l);
+    } catch {}
+  }
+
+  async function run(c = chat, n = nombre, esEjemplo = false) {
     setLoading(true);
     setError("");
     setRes(null);
@@ -41,9 +62,11 @@ export default function Home() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Algo falló.");
       setRes(j);
+      if (j.id && !esEjemplo) guardarReciente(j);
       setTimeout(() => document.getElementById("resultado")?.scrollIntoView({ behavior: "smooth" }), 50);
     } catch (e) {
-      setError(e.message || "No se pudo conectar. Intenta de nuevo.");
+      if (esEjemplo) setRes(sampleResult());
+      else setError(e.message || "No se pudo conectar. Intenta de nuevo.");
     } finally {
       setLoading(false);
     }
@@ -53,7 +76,7 @@ export default function Home() {
     const c = sampleChat();
     setChat(c);
     setNombre("Isra");
-    run(c, "Isra");
+    run(c, "Isra", true);
   }
 
   async function archivo(e) {
@@ -114,6 +137,18 @@ export default function Home() {
         <p className="privacidad">Tu chat no se guarda. Solo guardamos las tareas extraídas.</p>
       </div>
 
+      {recientes.length > 0 && (
+        <section className="recientes">
+          <p className="label">Tus tableros recientes</p>
+          {recientes.map((r) => (
+            <a key={r.id} href={`/b/${r.id}`} className="reciente">
+              <span>{(r.resumen || "").length > 60 ? r.resumen.slice(0, 60).trim() + "…" : r.resumen}</span>
+              <small>{r.n} pendientes</small>
+            </a>
+          ))}
+        </section>
+      )}
+
       {error && <p className="error">{error}</p>}
 
       {loading && (
@@ -126,6 +161,7 @@ export default function Home() {
 
       {res && (
         <div id="resultado">
+          {res.ejemplo && <p className="aviso-ejemplo">Resultado de ejemplo precargado.</p>}
           <Board resumen={res.resumen} items={res.items} />
           {res.id && (
             <button className="btn btn-sec share" onClick={compartir}>
